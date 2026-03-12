@@ -1,0 +1,4 @@
+interface:
+  display_name: "OpenSpec Tracker"
+  short_description: "Track OpenSpec project progress and generate reports"
+  default_prompt: "Use $openspec-tracker to generate a progress report for my OpenSpec project."

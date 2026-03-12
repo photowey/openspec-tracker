@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="{html_lang}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    {report_style_block}
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">OpenSpec</div>
+            </div>
+            <nav class="nav-section">
+                <div class="nav-title" data-i18n="nav_overview">{nav_overview}</div>
+                <div class="nav-item active" data-tab="all" onclick="showTab('all', event)">
+                    <span class="icon">📊</span>
+                    <span data-i18n="all_changes">{all_changes}</span>
+                </div>
+                <div class="nav-item" data-tab="active" onclick="showTab('active', event)">
+                    <span class="icon">🔄</span>
+                    <span data-i18n="active_changes">{active_changes}</span>
+                </div>
+                <div class="nav-item" data-tab="archived" onclick="showTab('archived', event)">
+                    <span class="icon">📦</span>
+                    <span data-i18n="archived_changes">{archived_changes}</span>
+                </div>
+                <div class="nav-title" style="margin-top: 20px;" data-i18n="nav_views">{nav_views}</div>
+                <div class="nav-item" data-tab="tree" onclick="showTab('tree', event)">
+                    <span class="icon">🌳</span>
+                    <span data-i18n="view_tree">{view_tree}</span>
+                </div>
+                <div class="nav-item" data-tab="timeline" onclick="showTab('timeline', event)">
+                    <span class="icon">📅</span>
+                    <span data-i18n="view_timeline">{view_timeline}</span>
+                </div>
+                <div class="nav-title" style="margin-top: 20px;" data-i18n="nav_specs">{nav_specs}</div>
+                <div class="nav-item" data-tab="specs" onclick="showTab('specs', event)">
+                    <span class="icon">📋</span>
+                    <span data-i18n="specs_list">{specs_list}</span>
+                </div>
+                <div class="nav-item" data-tab="config" onclick="showTab('config', event)">
+                    <span class="icon">⚙️</span>
+                    <span data-i18n="config_info">{config_info}</span>
+                </div>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <span class="theme-toggle-label">Theme</span>
+                    <button class="theme-toggle-btn" onclick="toggleTheme()" id="themeToggle" aria-label="Toggle theme">
+                        <span class="theme-toggle-track" id="themeIcon">🌙</span>
+                    </button>
+                </div>
+                <div class="lang-switcher">
+                    <select class="lang-select" onchange="switchLang(this.value)" id="langSelector">
+                        {language_options}
+                    </select>
+                </div>
+            </div>
+        </aside>
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title" data-i18n="title">{title}</h1>
+                <div class="header-meta">
+                    <span>🕐 <span data-i18n="generated_time">{generated_time}</span>: <span id="generatedAtValue">{timestamp}</span></span>
+                    <span>📁 <span data-i18n="project_path">{label_project_path}</span>: <span id="projectPathValue">{project_path}</span></span>
+                </div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card total">
+                    <div class="stat-card-accent"></div>
+                    <div class="stat-card-body">
+                        <div class="stat-icon-row"><span class="stat-icon">📊</span></div>
+                        <div class="stat-value" id="totalChangesValue">{total_changes}</div>
+                        <div class="stat-label" data-i18n="total_changes">{label_total_changes}</div>
+                    </div>
+                </div>
+                <div class="stat-card completed">
+                    <div class="stat-card-accent"></div>
+                    <div class="stat-card-body">
+                        <div class="stat-icon-row"><span class="stat-icon">✅</span></div>
+                        <div class="stat-value" id="completedChangesValue">{completed_changes}</div>
+                        <div class="stat-label" data-i18n="completed">{label_completed}</div>
+                    </div>
+                </div>
+                <div class="stat-card in-progress">
+                    <div class="stat-card-accent"></div>
+                    <div class="stat-card-body">
+                        <div class="stat-icon-row"><span class="stat-icon">🔄</span></div>
+                        <div class="stat-value" id="inProgressChangesValue">{in_progress_changes}</div>
+                        <div class="stat-label" data-i18n="in_progress">{label_in_progress}</div>
+                    </div>
+                </div>
+                <div class="stat-card tasks">
+                    <div class="stat-card-accent"></div>
+                    <div class="stat-card-body">
+                        <div class="stat-icon-row"><span class="stat-icon">📋</span></div>
+                        <div class="stat-value" id="totalTasksValue">{total_tasks}</div>
+                        <div class="stat-label" data-i18n="tasks">{tasks}</div>
+                    </div>
+                </div>
+                <div class="stat-card specs">
+                    <div class="stat-card-accent"></div>
+                    <div class="stat-card-body">
+                        <div class="stat-icon-row"><span class="stat-icon">✓</span></div>
+                        <div class="stat-value" id="completedTasksValue">{completed_tasks}</div>
+                        <div class="stat-label" data-i18n="tasks_completed">{tasks_completed}</div>
+                    </div>
+                </div>
+                <div class="stat-card specs">
+                    <div class="stat-card-accent"></div>
+                    <div class="stat-card-body">
+                        <div class="stat-icon-row"><span class="stat-icon">📁</span></div>
+                        <div class="stat-value" id="specCountValue">{spec_count}</div>
+                        <div class="stat-label" data-i18n="label_specs">{label_specs}</div>
+                    </div>
+                </div>
+                <div class="stat-card rules">
+                    <div class="stat-card-accent"></div>
+                    <div class="stat-card-body">
+                        <div class="stat-icon-row"><span class="stat-icon">📏</span></div>
+                        <div class="stat-value" id="rulesCountValue">{rules_count}</div>
+                        <div class="stat-label" data-i18n="rules_count">{label_rules_count}</div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-section">
+                <div class="progress-header">
+                    <div class="progress-title" data-i18n="overall_progress">{overall_progress}</div>
+                </div>
+                <div class="overall-progress-container">
+                    <div class="circular-progress">
+                        <svg viewBox="0 0 160 160">
+                            <defs>
+                                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:var(--accent-green)"/>
+                                    <stop offset="100%" style="stop-color:var(--accent-blue)"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="progress-bg" cx="80" cy="80" r="68"/>
+                            <circle class="progress-fill" id="overallProgressCircle" cx="80" cy="80" r="68" style="stroke-dashoffset: {progress_offset}"/>
+                        </svg>
+                        <div class="progress-text">
+                            <span class="progress-value" id="overallPercentageValue">{overall_percentage}%</span>
+                            <span class="progress-label" data-i18n="overall_progress">{overall_progress}</span>
+                        </div>
+                    </div>
+                    <div class="progress-details">
+                        <div class="detail-item">
+                            <span class="detail-icon completed">✓</span>
+                            <div class="detail-text">
+                                <span class="detail-value" id="completedChangesDetailValue">{completed_changes}<span class="detail-fraction">/{total_changes}</span></span>
+                                <span class="detail-label" data-i18n="changes_completed">{changes_completed}</span>
+                            </div>
+                            <div class="detail-bar"><div class="detail-bar-fill green" style="width:{changes_pct}%"></div></div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon tasks">✓</span>
+                            <div class="detail-text">
+                                <span class="detail-value" id="completedTasksDetailValue">{completed_tasks}<span class="detail-fraction">/{total_tasks}</span></span>
+                                <span class="detail-label" data-i18n="tasks_completed">{tasks_completed}</span>
+                            </div>
+                            <div class="detail-bar"><div class="detail-bar-fill purple" style="width:{tasks_pct}%"></div></div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon active">⟳</span>
+                            <div class="detail-text">
+                                <span class="detail-value" id="activeChangesDetailValue">{active_count}<span class="detail-fraction">/{total_changes}</span></span>
+                                <span class="detail-label" data-i18n="active_changes">{active_changes}</span>
+                            </div>
+                            <div class="detail-bar"><div class="detail-bar-fill yellow" style="width:{active_pct}%"></div></div>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-icon specs">◈</span>
+                            <div class="detail-text">
+                                <span class="detail-value" id="specCountDetailValue">{spec_count}</span>
+                                <span class="detail-label" data-i18n="label_specs">{label_specs}</span>
+                            </div>
+                            <div class="detail-bar"><div class="detail-bar-fill blue" style="width:{specs_pct}%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="section-tabs">
+                <button class="tab-btn active" data-tab="all" onclick="showTab('all', event)"><span data-i18n="all_changes">{all_changes}</span> <span class="count" id="allCountValue">{total_changes}</span></button>
+                <button class="tab-btn" data-tab="active" onclick="showTab('active', event)"><span data-i18n="active_changes">{active_changes}</span> <span class="count" id="activeCountValue">{active_count}</span></button>
+                <button class="tab-btn" data-tab="archived" onclick="showTab('archived', event)"><span data-i18n="archived_changes">{archived_changes}</span> <span class="count" id="archivedCountValue">{archived_count}</span></button>
+                <button class="tab-btn" data-tab="tree" onclick="showTab('tree', event)"><span data-i18n="view_tree">{view_tree}</span></button>
+                <button class="tab-btn" data-tab="timeline" onclick="showTab('timeline', event)"><span data-i18n="view_timeline">{view_timeline}</span></button>
+                <button class="tab-btn" data-tab="specs" onclick="showTab('specs', event)"><span data-i18n="specs_list">{specs_list}</span> <span class="count" id="specCountTabValue">{spec_count}</span></button>
+                <button class="tab-btn" data-tab="config" onclick="showTab('config', event)"><span data-i18n="config_info">{config_info}</span></button>
+            </div>
+            <div class="changes-section" id="section-tree" style="display: none;">
+                <div class="changes-header">
+                    <span>🌳</span>
+                    <span data-i18n="view_tree">{view_tree}</span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="tree-view-container" id="tree-view-container">
+                    <div class="empty-state">Loading report data...</div>
+                </div>
+            </div>
+            <div class="changes-section" id="section-timeline" style="display: none;">
+                <div class="changes-header">
+                    <span>📅</span>
+                    <span data-i18n="view_timeline">{view_timeline}</span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="timeline-container" id="timeline-container">
+                    <div class="empty-state">Loading report data...</div>
+                </div>
+            </div>
+            <div class="changes-section" id="section-changes">
+                <div class="changes-header">
+                    <span></span>
+                    <span data-i18n="change_status">{change_status}</span>
+                    <span data-i18n="tasks">{tasks}</span>
+                    <span data-i18n="progress">{progress}</span>
+                    <span data-i18n="actions">{actions}</span>
+                </div>
+                <div id="changes-list-container">
+                    <div class="change-item">
+                        <div class="change-row" data-empty="true">
+                            <div class="empty-state" style="grid-column: 1/-1;">Loading report data...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="changes-section" id="section-specs" style="display: none;">
+                <div class="changes-header">
+                    <span>📋</span>
+                    <span data-i18n="specs_list">{specs_list}</span>
+                    <span data-i18n="requirements">{requirements}</span>
+                    <span data-i18n="scenarios">{scenarios}</span>
+                    <span data-i18n="implementation_progress">{implementation_progress}</span>
+                </div>
+                <div class="specs-toolbar">
+                    <button class="spec-filter-btn active" data-spec-filter="all" onclick="setSpecFilter('all', event)"><span data-i18n="spec_filter_all">{spec_filter_all}</span> <span id="specFilterAllCount">{spec_count}</span></button>
+                    <button class="spec-filter-btn" data-spec-filter="active" onclick="setSpecFilter('active', event)"><span data-i18n="spec_filter_active">{spec_filter_active}</span> <span id="specFilterActiveCount">0</span></button>
+                    <button class="spec-filter-btn" data-spec-filter="archived" onclick="setSpecFilter('archived', event)"><span data-i18n="spec_filter_archived">{spec_filter_archived}</span> <span id="specFilterArchivedCount">0</span></button>
+                    <button class="spec-filter-btn" data-spec-filter="completed" onclick="setSpecFilter('completed', event)"><span data-i18n="spec_filter_completed">{spec_filter_completed}</span> <span id="specFilterCompletedCount">0</span></button>
+                    <button class="spec-filter-btn" data-spec-filter="unlinked" onclick="setSpecFilter('unlinked', event)"><span data-i18n="spec_filter_unlinked">{spec_filter_unlinked}</span> <span id="specFilterUnlinkedCount">0</span></button>
+                </div>
+                <div class="specs-list-container" id="specs-list-container">
+                    <div class="empty-state">Loading report data...</div>
+                </div>
+            </div>
+            <div class="changes-section" id="section-config" style="display: none;">
+                <div class="changes-header">
+                    <span>⚙️</span>
+                    <span data-i18n="config_info">{config_info}</span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div style="padding: 20px;">
+                    <div class="config-card">
+                        <h3 style="color: var(--accent-blue); margin-bottom: 15px;">📄 config.yaml</h3>
+                        <div class="task-list">
+                            <div class="task-item">
+                                <div class="task-checkbox completed">✓</div>
+                                <div class="task-desc"><strong>schema:</strong> <span id="configSchemaValue">{config_schema}</span></div>
+                            </div>
+                            <div class="task-item">
+                                <div class="task-checkbox completed">✓</div>
+                                <div class="task-desc"><strong>path:</strong> <span id="configPathValue">{config_path}</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <p>{footer}</p>
+            </div>
+        </main>
+    </div>
+    <script>
+        window.reportBoot = {report_bootstrap};
+        {embedded_bundle_script}
+    </script>
+    {report_app_block}
+</body>
+</html>
