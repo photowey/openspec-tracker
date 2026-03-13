@@ -1,6 +1,6 @@
 # `OpenSpec` Tracker
 
-An AI agent skill that visualizes and tracks [OpenSpec SDD](https://github.com/nicepkg/openspec) project changes, task progress, and completion status. Generates multi-format reports (HTML / ASCII / Markdown / JSON) with i18n support.
+An AI agent skill that visualizes and tracks [OpenSpec](https://github.com/Fission-AI/OpenSpec) project changes, task progress, and completion status. Generates multi-format reports (HTML / ASCII / Markdown / JSON) with i18n support.
 
 ## Features
 
